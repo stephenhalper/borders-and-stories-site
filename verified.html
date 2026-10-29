@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Email Confirmed | Borders &amp; Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .open-app{display:none;margin-top:22px;padding:14px 26px;border-radius:12px;background:var(--coral);color:#fff;font-weight:800;font-size:16px;text-decoration:none;}
+  .open-app.show{display:inline-block;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span>Borders &amp; Stories</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</nav>
+
+<main class="doc wrap">
+  <div class="doc-header">
+    <span class="eyebrow">Account</span>
+    <h1 id="title">Email confirmed</h1>
+    <p class="doc-intro" id="message">You're all set. Open Borders &amp; Stories on your phone and log in with your email and password.</p>
+    <a class="open-app" id="open-app" href="bordersandstories://verify-email">Open Borders &amp; Stories</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-bottom">
+    <span>&copy; 2026 Borders &amp; Stories</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:passport@bordersandstories.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The sign-up confirmation email lands here (Supabase redirect). Supabase
+  // has already confirmed the address before sending the browser here; the
+  // URL fragment carries a login session (or an error). On a phone, hand
+  // the fragment to the app so it logs straight in; on a computer, just
+  // say it worked. The fragment never reaches this site's server.
+  (function () {
+    var hash = window.location.hash.slice(1);
+    var params = new URLSearchParams(hash);
+    // Don't leave the session tokens sitting in the address bar or history.
+    if (hash) history.replaceState(null, '', window.location.pathname);
+
+    if (params.get('error')) {
+      document.getElementById('title').textContent = 'This link has expired';
+      document.getElementById('message').textContent =
+        'Confirmation links work once and expire after a while. If you already confirmed your email, just log in in the app. Otherwise, sign up again in the app to get a new link.';
+      return;
+    }
+
+    var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isPhone && params.get('access_token')) {
+      var appLink = 'bordersandstories://verify-email#' + hash;
+      var button = document.getElementById('open-app');
+      button.href = appLink;
+      button.classList.add('show');
+      document.getElementById('message').textContent =
+        "You're all set. Tap below if the app doesn't open by itself.";
+      window.location.href = appLink;
+    }
+  })();
+</script>
+</body>
+</html>
