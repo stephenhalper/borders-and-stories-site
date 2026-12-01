@@ -34,6 +34,8 @@
   .stat + .stat{border-left:1px solid var(--border);}
   .stat-num{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:clamp(26px,4vw,38px);color:var(--coral);line-height:1.1;}
   .stat-label{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);}
+  /* Phones: two by two, so the fourth number isn't cut off. */
+  @media (max-width:560px){.stats-inner{flex-wrap:wrap;row-gap:24px;}.stat{flex:0 0 50%;}.stat:nth-child(3){border-left:none;}}
   .stats-note{text-align:center;padding:10px 0 30px;font-size:13px;color:var(--text-faint);font-style:italic;}
 
   /* ---------- features ---------- */
@@ -72,6 +74,11 @@
   .cta-inner{padding:70px 0;text-align:center;}
   .cta h2{font-size:clamp(26px,3.6vw,36px);}
   .cta p{margin-top:14px;color:var(--text-muted);font-size:16px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.6;}
+  .store-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;}
+  .store-badges a{display:block;line-height:0;}
+  .badge-apple img{height:48px;width:auto;}
+  .badge-play img{height:70px;width:auto;margin:-11px -10px;}
+  .cta .store-badges{justify-content:center;margin-top:28px;}
   .cta-pill{margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:var(--surface-elevated);border:1px solid var(--border);padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;color:var(--amber);}
 </style>
 </head>
@@ -107,11 +114,14 @@
   </svg>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">● Coming soon to Google Play</span>
+      <span class="eyebrow">● Now on the App Store and Google Play</span>
       <h1>Every place has a story.<br><span class="accent">Let&rsquo;s map yours.</span></h1>
       <p class="hero-sub">Borders &amp; Stories turns your travels into a living map: every country, city, and mile, plus the photos, routes, and budget behind each one.</p>
       <div class="hero-actions">
-        <span class="status-pill"><span class="status-dot"></span>In final testing, Android first</span>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/id6828390858" class="badge-apple"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.bordersandstories.app" class="badge-play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+        </div>
       </div>
     </div>
     <div class="hero-art">
@@ -216,10 +226,13 @@
 
 <section class="cta">
   <div class="wrap cta-inner">
-    <span class="eyebrow">Get ready</span>
+    <span class="eyebrow">Start your map</span>
     <h2 style="margin-top:14px;">Your map is waiting.</h2>
-    <p>Borders &amp; Stories is finishing up testing now, with an Android release coming first. Check back soon, or reach out if you'd like early access.</p>
-    <div class="cta-pill">✦ Launching on Google Play</div>
+    <p>One purchase, no subscription, no ads. Available now for iPhone and Android.</p>
+    <div class="store-badges">
+      <a href="https://apps.apple.com/app/id6828390858" class="badge-apple"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.bordersandstories.app" class="badge-play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+    </div>
   </div>
 </section>
 
