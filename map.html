@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Countries Visited Map &amp; Travel Statistics | Borders &amp; Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tap the countries you've visited and see how much of the world you've explored: your country count, percentage of the world and continents, plus a free shareable travel map card. No sign-up.">
+<link rel="canonical" href="https://bordersandstories.com/map.html">
+<meta name="theme-color" content="#1B1512">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Borders &amp; Stories">
+<meta property="og:url" content="https://bordersandstories.com/map.html">
+<meta property="og:title" content="How much of the world have you explored?">
+<meta property="og:description" content="Map the countries you've visited for free and share your travel stats card. No sign-up.">
+<meta property="og:image" content="https://bordersandstories.com/img/og-map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bordersandstories.com/img/og-map.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="map.css">
+<link rel="preload" href="map/world.json" as="fetch" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Countries Visited Map by Borders & Stories","url":"https://bordersandstories.com/map.html","applicationCategory":"TravelApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"description":"Select the countries you've visited to see your country count, percentage of the world and continents, and create a shareable travel map card."}
+</script>
+</head>
+<body class="map-page">
+<a class="skip" href="#picker">Skip to the country list</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="img/icon-96.webp" width="30" height="30" alt=""><span>Borders &amp; Stories</span></a>
+    <div class="nav-links">
+      <a href="index.html#features">The app</a>
+      <a href="#get-app" class="nav-map">Get the app</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="map-head wrap">
+    <span class="eyebrow">Free web map</span>
+    <h1>How much of the world have you explored?</h1>
+    <p>Select the countries you've visited and see your world come to life.</p>
+  </header>
+
+  <section class="map-stage" aria-label="Your map">
+    <div class="wrap">
+      <div class="scoreboard" aria-live="polite">
+        <div><b id="s-count">0</b><span>of <i id="s-total">194</i> countries</span></div>
+        <div><b id="s-pct">0%</b><span>of the world</span></div>
+        <div><b id="s-cont">0</b><span>of 7 continents</span></div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div class="map-scroll" id="map-scroll">
+        <div class="map-loading" id="map-loading">Loading the map…</div>
+        <svg id="world" role="img" aria-label="World map. Tap a country to mark it visited, or use the country list below."></svg>
+      </div>
+      <div class="map-tools">
+        <button type="button" class="tool" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" class="tool" id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="map-tip" id="map-tip" aria-hidden="true"></div>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap picker" id="picker" aria-labelledby="picker-h">
+    <h2 id="picker-h" class="sr-h">Find and select countries</h2>
+    <label class="search">
+      <span class="sr">Search countries</span>
+      <input id="search" type="search" placeholder="Search a country, e.g. Portugal" autocomplete="off" aria-controls="results">
+    </label>
+    <ul id="results" class="results" aria-label="Search results"></ul>
+
+    <div class="continents" id="continents"></div>
+
+    <details class="opts">
+      <summary>Counting options</summary>
+      <p>Same rules as the app. By default we count 194 countries: the 193 UN member states plus Vatican City. Territories and disputed or special regions count with the country they belong to, unless you count them separately.</p>
+      <label class="switch"><input type="checkbox" id="opt-territory"> Count territories separately <small>(for example Puerto Rico, Greenland, Guam)</small></label>
+      <label class="switch"><input type="checkbox" id="opt-disputed"> Count disputed areas separately <small>(Kosovo, Palestine, Western Sahara, Somaliland, Northern Cyprus)</small></label>
+      <label class="switch"><input type="checkbox" id="opt-special"> Count special regions separately <small>(Taiwan, Hong Kong, Macau)</small></label>
+    </details>
+
+    <div class="row-actions">
+      <button type="button" class="btn ghost" id="clear">Clear my map</button>
+    </div>
+  </section>
+
+  <section class="card-sec wrap" id="card" aria-labelledby="card-h" hidden>
+    <span class="eyebrow">Share it</span>
+    <h2 id="card-h">Your travel card</h2>
+    <div class="card-controls">
+      <label>Heading
+        <select id="card-title">
+          <option>My world so far.</option>
+          <option>The world I've explored.</option>
+          <option>My travel footprint.</option>
+          <option>Not done exploring.</option>
+          <option>My borders. My stories.</option>
+        </select>
+      </label>
+      <div class="seg" role="group" aria-label="Card size">
+        <button type="button" class="on" data-fmt="feed" aria-pressed="true">Feed 4:5</button>
+        <button type="button" data-fmt="story" aria-pressed="false">Story 9:16</button>
+      </div>
+    </div>
+    <div class="card-preview"><img id="card-img" alt="Your travel card preview"></div>
+    <div class="card-actions">
+      <button type="button" class="btn" id="card-share">Share card</button>
+      <button type="button" class="btn ghost" id="card-save">Save image</button>
+      <button type="button" class="btn ghost" id="card-caption">Copy caption</button>
+      <button type="button" class="btn ghost" id="card-link">Copy link</button>
+    </div>
+    <p class="caption-preview" id="caption-text"></p>
+  </section>
+
+  <section class="upgrade" id="get-app" aria-labelledby="up-h">
+    <div class="wrap up-inner">
+      <img src="img/app-stories-sm.webp" width="340" height="676" loading="lazy" alt="My Stories in the Borders &amp; Stories app" class="up-shot">
+      <div>
+        <span class="eyebrow">This free map is a preview</span>
+        <h2 id="up-h">Your map is only the beginning.</h2>
+        <p>You've mapped the countries. Now imagine tracking every city, flight, road trip, hiking trail, favorite restaurant, travel expense, photo and story behind them.</p>
+        <p>Borders &amp; Stories brings the rest of your travel history to life.</p>
+        <p class="value-line"><strong>One purchase.</strong> No subscription. No ads.</p>
+        <div class="store-badges">
+          <a data-store="ios" data-place="map" href="https://apps.apple.com/app/id6828390858" class="badge-apple" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" width="144" height="48" loading="lazy" alt="Download on the App Store"></a>
+          <a data-store="android" data-place="map" href="https://play.google.com/store/apps/details?id=com.bordersandstories.app" class="badge-play" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="181" height="70" loading="lazy" alt="Get it on Google Play"></a>
+        </div>
+        <p class="fine">The web map only counts countries, and your picks here stay in this browser. They don't transfer to the app. <a href="index.html#features">See everything the app does</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap method" aria-labelledby="method-h">
+    <h2 id="method-h">How we count</h2>
+    <p>Borders use Natural Earth's public-domain world map, the same data as the Borders &amp; Stories app. "Countries" means the 193 UN member states plus Vatican City (194). Your percentage is countries visited divided by that total, or by the larger total if you choose to count territories and regions separately. Antarctica counts as a continent, not a country. Your selections are saved only in this browser and are never sent to us.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-bottom">
+    <span>&copy; 2026 Borders &amp; Stories</span>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:passport@bordersandstories.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="map/map.js" defer></script>
+</body>
+</html>
