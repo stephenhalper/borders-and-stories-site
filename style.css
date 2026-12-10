@@ -73,7 +73,7 @@ img{max-width:100%;display:block;}
 @media (max-width:640px){.nav-links{gap:16px;font-size:13px;}}
 
 /* ---------- document layout (privacy / terms / delete-account) ---------- */
-.doc{padding:56px 0 90px;}
+.doc{padding-top:56px;padding-bottom:90px;}
 .doc-header{max-width:70ch;margin-bottom:44px;}
 .doc-header h1{font-size:clamp(28px,4vw,38px);margin-top:14px;}
 .doc-header .updated{margin-top:10px;color:var(--text-faint);font-size:13px;}
