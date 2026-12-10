@@ -6,7 +6,7 @@
      GOATCOUNTER_CODE: the site code from goatcounter.com (free, cookie-free). Empty = nothing is sent anywhere.
      APPLE_PROVIDER_TOKEN: the "pt" number from App Store Connect > App Analytics > Campaigns. With it, App Store
      campaign links (ct=) show up in App Store Connect; without it Apple ignores the campaign tag. */
-  var GOATCOUNTER_CODE = '';
+  var GOATCOUNTER_CODE = 'bordersandstories';
   var APPLE_PROVIDER_TOKEN = '';
   var IOS_URL = 'https://apps.apple.com/app/id6828390858';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.bordersandstories.app';
